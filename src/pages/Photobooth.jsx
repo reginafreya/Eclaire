@@ -40,7 +40,13 @@ function Photobooth() {
   const videoRef = useRef(null);
 
   const [stream, setStream] = useState(null);
-  const [photos, setPhotos] = useState(() => Array(shotsNeeded).fill(null));
+  const [photos, setPhotos] = useState(() => {
+    const previousPhotos = location.state?.photos;
+    return Array.isArray(previousPhotos) &&
+      previousPhotos.length === shotsNeeded
+      ? [...previousPhotos]
+      : Array(shotsNeeded).fill(null);
+  });
   const [selectedFilter, setSelectedFilter] = useState(defaultFilter.id);
 
   const [countdownValue, setCountdownValue] = useState(null);

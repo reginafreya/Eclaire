@@ -55,7 +55,9 @@ function Result() {
   };
 
   const handleRetake = () => {
-    navigate("/photobooth", { state: { layout, frame: frameId } });
+    navigate("/photobooth", {
+      state: { layout, frame: frameId, photos },
+    });
   };
 
   const handleStartOver = () => {
