@@ -16,7 +16,7 @@ function loadImage(source) {
 
 function renderGif(images, onProgress) {
   const firstImage = images[0];
-  const scale = Math.min(1, 480 / firstImage.naturalWidth);
+  const scale = Math.min(1, 360 / firstImage.naturalWidth);
   const width = Math.max(1, Math.round(firstImage.naturalWidth * scale));
   const height = Math.max(1, Math.round(firstImage.naturalHeight * scale));
   const canvas = document.createElement("canvas");
@@ -28,8 +28,8 @@ function renderGif(images, onProgress) {
   context.imageSmoothingQuality = "high";
 
   const gif = new GIF({
-    workers: Math.min(2, images.length),
-    quality: 10,
+    workers: Math.min(4, Math.max(2, navigator.hardwareConcurrency || 2), images.length),
+    quality: 20,
     workerScript: "/gif.worker.js",
     width,
     height,
