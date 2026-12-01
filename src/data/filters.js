@@ -14,17 +14,27 @@ export const filters = [
   {
     id: "soft-pink",
     label: "soft pink",
-    css: "saturate(1.25) brightness(1.08) contrast(0.96) sepia(0.18) hue-rotate(-8deg)",
+    css: "saturate(1.55) brightness(1.08) contrast(1.08) sepia(0.16) hue-rotate(-8deg)",
   },
   {
     id: "dreamy-blur",
-    label: "dreamy blur",
-    css: "brightness(1.1) contrast(0.92) saturate(1.1) blur(0.6px)",
+    label: "dreamy glow",
+    css: "brightness(1.12) contrast(1.04) saturate(1.4) sepia(0.08)",
   },
   {
     id: "cyber-pink",
     label: "cyber pink",
-    css: "saturate(1.6) contrast(1.15) brightness(1.05) hue-rotate(305deg)",
+    css: "saturate(2) contrast(1.18) brightness(1.08) hue-rotate(305deg)",
+  },
+  {
+    id: "vivid",
+    label: "vivid",
+    css: "saturate(1.75) contrast(1.12) brightness(1.06)",
+  },
+  {
+    id: "golden-hour",
+    label: "golden hour",
+    css: "saturate(1.45) contrast(1.08) brightness(1.08) sepia(0.22) hue-rotate(-8deg)",
   },
   {
     id: "mono",

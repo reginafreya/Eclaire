@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { FiDownload, FiRefreshCw, FiHome } from "react-icons/fi";
 
@@ -25,9 +25,9 @@ function Result() {
     }
   }, [layout, frameId, photos.length, navigate]);
 
-  const previewRef = useRef(null);
   const [isSaving, setIsSaving] = useState(false);
   const [currentSlide, setCurrentSlide] = useState("strip");
+  const [downloadError, setDownloadError] = useState("");
 
   if (!layout || !frameId || photos.length === 0) return null;
 
@@ -37,11 +37,13 @@ function Result() {
 
   const handleDownload = async () => {
     setIsSaving(true);
+    setDownloadError("");
     try {
-      const dataUrl = await renderPreviewToImage(previewRef.current);
+      const dataUrl = await renderPreviewToImage(frame, photos);
       downloadDataUrl(dataUrl, buildPhotoFilename("eclaire"));
     } catch (err) {
       console.error("Failed to export photo strip:", err);
+      setDownloadError("The photo strip could not be downloaded. Please try again.");
     } finally {
       setIsSaving(false);
     }
@@ -55,13 +57,15 @@ function Result() {
     navigate("/");
   };
 
-  const handleDownloadPhoto = async (index) => {
+  const handleDownloadPhoto = (index) => {
     setIsSaving(true);
+    setDownloadError("");
     try {
       const photo = photos[index];
       downloadDataUrl(photo, buildPhotoFilename(`photo-${index + 1}`));
     } catch (err) {
       console.error("Failed to download photo:", err);
+      setDownloadError("This photo could not be downloaded. Please try again.");
     } finally {
       setIsSaving(false);
     }
@@ -91,7 +95,7 @@ function Result() {
             className={`result-tab ${currentSlide === "photos" ? "active" : ""}`}
             onClick={() => setCurrentSlide("photos")}
           >
-            Original Photos
+            Captured Photos
           </button>
           <button
             className={`result-tab ${currentSlide === "strip" ? "active" : ""}`}
@@ -107,7 +111,7 @@ function Result() {
           </button>
         </div>
 
-        {/* Slide: Original Photos */}
+        {/* Slide: Captured Photos */}
         {currentSlide === "photos" && (
           <div className="result-slide-content">
             <div className="result-original-photos">
@@ -130,7 +134,7 @@ function Result() {
         {/* Slide: Photo Strip */}
         {currentSlide === "strip" && (
           <div className="result-slide-content">
-            <div className="result-preview-wrap" ref={previewRef}>
+            <div className="result-preview-wrap">
               <Preview frame={frame} photos={photos} />
             </div>
           </div>
@@ -141,6 +145,12 @@ function Result() {
           <div className="result-slide-content">
             <GIFGenerator photos={photos} />
           </div>
+        )}
+
+        {downloadError && (
+          <p className="result-download-error" role="alert">
+            {downloadError}
+          </p>
         )}
 
         <div className="result-buttons">

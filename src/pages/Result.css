@@ -9,7 +9,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  overflow: hidden;
+  overflow-x: hidden;
   background-color: #f8f5ef;
   background-image: url("../assets/backgrounds/pattern.svg");
   background-repeat: no-repeat;
@@ -75,6 +75,7 @@
 
   display: flex;
   justify-content: center;
+  max-width: 100%;
 
   opacity: 0;
   animation:
@@ -89,6 +90,13 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 14px;
+}
+
+.result-download-error {
+  margin: 14px 0 0;
+  color: #a32632;
+  font-size: 0.9rem;
+  text-align: center;
 }
 
 .result-btn {

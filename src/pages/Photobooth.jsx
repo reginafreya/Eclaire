@@ -33,46 +33,31 @@ function Photobooth() {
   const videoRef = useRef(null);
 
   const [stream, setStream] = useState(null);
-  const [photos, setPhotos] = useState([]);
-  const [selectedFilter, setSelectedFilter] = useState(null);
+  const [photos, setPhotos] = useState(() => Array(shotsNeeded).fill(null));
+  const [selectedFilter, setSelectedFilter] = useState(defaultFilter.id);
 
   const [countdownValue, setCountdownValue] = useState(null);
   const [flash, setFlash] = useState(false);
-  const [isDone] = useState(false);
-
-  // Once enough photos are captured, hand off to the Result page.
-  // useEffect(() => {
-  //   if (!isDone && photos.length >= shotsNeeded && shotsNeeded > 0) {
-  //     const timer = window.setTimeout(() => {
-  //       setIsDone(true);
-  //       navigate("/result", {
-  //         state: { layout, frame, photos },
-  //       });
-  //     }, 1000);
-
-  //     return () => window.clearTimeout(timer);
-  //   }
-  // }, [photos, shotsNeeded, isDone, layout, frame, navigate]);
 
   if (!layout || !frame) return null;
 
   const handleCaptureNow = () => {
-    // Save ORIGINAL photo pixels (no filter baked in).
-    // Filters are applied only during rendering on the Result page.
-    const dataUrl = capturePhoto(videoRef.current, "none");
+    const dataUrl = capturePhoto(videoRef.current, filterCss);
 
     if (!dataUrl) return;
 
-    setPhotos((prev) => [...prev, dataUrl]);
+    setPhotos((prev) => {
+      const next = [...prev];
+      const emptySlot = next.findIndex((photo) => !photo);
+      if (emptySlot >= 0) next[emptySlot] = dataUrl;
+      return next;
+    });
 
     setFlash(true);
     window.setTimeout(() => setFlash(false), 220);
   };
 
   const handleRetakePhoto = (index) => {
-    // Replace only the selected slot: keep array length stable.
-    // Immediately re-open the capture flow by clearing the slot (empty placeholder)
-    // so the user can capture again for that same position.
     setPhotos((prev) => {
       const next = [...prev];
       next[index] = null;
@@ -80,7 +65,11 @@ function Photobooth() {
     });
   };
 
-  const remaining = Math.max(shotsNeeded - photos.filter(Boolean).length, 0);
+  const photoCount = photos.filter(Boolean).length;
+  const remaining = Math.max(shotsNeeded - photoCount, 0);
+  const nextPhotoIndex = photos.findIndex((photo) => !photo);
+  const nextPhotoNumber =
+    nextPhotoIndex < 0 ? shotsNeeded : nextPhotoIndex + 1;
 
   const filterCss = getFilterCss(selectedFilter ?? defaultFilter.id);
 
@@ -99,16 +88,14 @@ function Photobooth() {
         <h1 className="photobooth-title">Smile, you're on camera!</h1>
 
         <p className="photobooth-subtitle">
-          {isDone
-            ? "Got it! Putting your memories together..."
-            : `Photo ${Math.min(photos.length + 1, shotsNeeded)} of ${shotsNeeded} \u2014 strike your best pose`}
+          {`Photo ${nextPhotoNumber} of ${shotsNeeded} \u2014 strike your best pose`}
         </p>
 
         <div className="photobooth-progress">
           {Array.from({ length: shotsNeeded }).map((_, i) => (
             <span
               key={i}
-              className={`progress-dot ${i < photos.length ? "filled" : ""}`}
+              className={`progress-dot ${photos[i] ? "filled" : ""}`}
             />
           ))}
         </div>
@@ -119,30 +106,25 @@ function Photobooth() {
             <h3 className="retake-panel-title">Captured</h3>
             <div className="retake-photos-grid">
               {photos.map((photo, index) => (
-                <div key={index} className="retake-photo-item">
-                  <img src={photo} alt={`Photo ${index + 1}`} />
-                  <button
-                    className="retake-photo-btn"
-                    onClick={() => handleRetakePhoto(index)}
-                    title="Retake this photo"
-                  >
-                    Retake
-                  </button>
-                  <span className="retake-photo-number">{index + 1}</span>
-                </div>
-              ))}
-              {Array.from({
-                length: Math.max(
-                  0,
-                  shotsNeeded - photos.filter(Boolean).length,
-                ),
-              }).map((_, index) => (
                 <div
-                  key={`empty-${index}`}
-                  className="retake-photo-item empty"
-                  style={{ pointerEvents: "none" }}
+                  key={index}
+                  className={`retake-photo-item ${photo ? "" : "empty"}`}
                 >
-                  <span>+</span>
+                  {photo ? (
+                    <>
+                      <img src={photo} alt={`Photo ${index + 1}`} />
+                      <button
+                        className="retake-photo-btn"
+                        onClick={() => handleRetakePhoto(index)}
+                        title="Retake this photo"
+                      >
+                        Retake
+                      </button>
+                    </>
+                  ) : (
+                    <span>+</span>
+                  )}
+                  <span className="retake-photo-number">{index + 1}</span>
                 </div>
               ))}
             </div>
@@ -163,9 +145,10 @@ function Photobooth() {
 
               {flash && <div className="photobooth-flash" />}
 
-              {photos.length > 0 && (
+              {photoCount > 0 && (
                 <div className="photobooth-history">
                   {photos
+                    .filter(Boolean)
                     .slice(-2)
                     .reverse()
                     .map((photo, i) => (
@@ -184,7 +167,7 @@ function Photobooth() {
             <CaptureButton
               onCapture={handleCaptureNow}
               onCountdownChange={setCountdownValue}
-              disabled={isDone || remaining === 0}
+              disabled={remaining === 0}
             />
           </div>
 
@@ -203,7 +186,6 @@ function Photobooth() {
           <button
             className="nav-button back-button"
             onClick={() => navigate(-1)}
-            disabled={isDone}
           >
             <FiArrowLeft />
             Back
@@ -211,14 +193,13 @@ function Photobooth() {
 
           <button
             className="nav-button continue-button"
-            disabled={photos.filter(Boolean).length !== shotsNeeded}
+            disabled={photoCount !== shotsNeeded}
             onClick={() =>
               navigate("/result", {
                 state: {
                   layout,
                   frame,
                   photos: photos.filter(Boolean),
-                  selectedFilter,
                 },
               })
             }
