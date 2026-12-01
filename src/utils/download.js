@@ -3,7 +3,9 @@
  * renderPreviewToImage / capturePhoto).
  */
 export function downloadDataUrl(dataUrl, filename = "eclaire-photobooth.png") {
-  if (!dataUrl) return;
+  if (typeof dataUrl !== "string" || !dataUrl) {
+    throw new TypeError("A valid image URL is required for download.");
+  }
 
   const link = document.createElement("a");
   link.href = dataUrl;
@@ -12,6 +14,25 @@ export function downloadDataUrl(dataUrl, filename = "eclaire-photobooth.png") {
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
+}
+
+export function downloadBlob(blob, filename) {
+  if (!(blob instanceof Blob)) {
+    throw new TypeError("A valid file is required for download.");
+  }
+
+  const objectUrl = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = objectUrl;
+  link.download = filename;
+
+  try {
+    document.body.appendChild(link);
+    link.click();
+  } finally {
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+  }
 }
 
 /**

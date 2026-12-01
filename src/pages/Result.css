@@ -309,9 +309,19 @@
   transform: scale(1.1);
 }
 
+.result-photo-item:focus-within .result-btn-small {
+  opacity: 1;
+}
+
 .result-btn-small:hover {
   background: #a64a52;
   box-shadow: 0 4px 12px rgba(136, 57, 63, 0.3);
+}
+
+@media (hover: none) {
+  .result-btn-small {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 480px) {

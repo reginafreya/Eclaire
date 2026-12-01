@@ -130,7 +130,10 @@ function GIFGenerator({ photos }) {
   const handleDownloadGIF = () => {
     if (!gifData) return;
     try {
-      downloadDataUrl(gifData, buildPhotoFilename("animation", "gif"));
+      downloadDataUrl(
+        gifData,
+        buildPhotoFilename("eclaire-animation", "gif"),
+      );
     } catch (err) {
       console.error("Failed to download GIF:", err);
       setErrorMessage("The GIF could not be downloaded. Please try again.");

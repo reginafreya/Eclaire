@@ -1,13 +1,18 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { FiDownload, FiRefreshCw, FiHome } from "react-icons/fi";
+import JSZip from "jszip";
 
 import logo from "../assets/logo/logo.svg";
 import Preview from "../components/Preview/Preview";
 import GIFGenerator from "../components/GIFGenerator/GIFGenerator";
 import { frames } from "../data/frames";
 import { renderPreviewToImage } from "../utils/canvas";
-import { downloadDataUrl, buildPhotoFilename } from "../utils/download";
+import {
+  downloadBlob,
+  downloadDataUrl,
+  buildPhotoFilename,
+} from "../utils/download";
 
 import "./Result.css";
 
@@ -62,10 +67,50 @@ function Result() {
     setDownloadError("");
     try {
       const photo = photos[index];
-      downloadDataUrl(photo, buildPhotoFilename(`photo-${index + 1}`));
+      const extension = photo.startsWith("data:image/png") ? "png" : "jpg";
+      downloadDataUrl(
+        photo,
+        buildPhotoFilename(
+          `eclaire-photo-${String(index + 1).padStart(2, "0")}`,
+          extension,
+        ),
+      );
     } catch (err) {
       console.error("Failed to download photo:", err);
       setDownloadError("This photo could not be downloaded. Please try again.");
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleDownloadPhotosZip = async () => {
+    setIsSaving(true);
+    setDownloadError("");
+    try {
+      const zip = new JSZip();
+      await Promise.all(
+        photos.map(async (photo, index) => {
+          const response = await fetch(photo);
+          if (!response.ok) {
+            throw new Error(`Could not read captured photo ${index + 1}.`);
+          }
+
+          const photoBlob = await response.blob();
+          const extension = photoBlob.type === "image/png" ? "png" : "jpg";
+          const photoNumber = String(index + 1).padStart(2, "0");
+          zip.file(`eclaire-photo-${photoNumber}.${extension}`, photoBlob);
+        }),
+      );
+
+      const archive = await zip.generateAsync({
+        type: "blob",
+        compression: "DEFLATE",
+        compressionOptions: { level: 6 },
+      });
+      downloadBlob(archive, buildPhotoFilename("eclaire-photos", "zip"));
+    } catch (err) {
+      console.error("Failed to create photo ZIP:", err);
+      setDownloadError("The photo ZIP could not be created. Please try again.");
     } finally {
       setIsSaving(false);
     }
@@ -117,11 +162,13 @@ function Result() {
             <div className="result-original-photos">
               {photos.map((photo, index) => (
                 <div key={index} className="result-photo-item">
-                  <img src={photo} alt={`Original photo ${index + 1}`} />
+                  <img src={photo} alt={`Captured photo ${index + 1}`} />
                   <button
                     className="result-btn-small"
                     onClick={() => handleDownloadPhoto(index)}
                     disabled={isSaving}
+                    aria-label={`Download photo ${index + 1}`}
+                    title={`Download photo ${index + 1}`}
                   >
                     <FiDownload size={16} />
                   </button>
@@ -163,14 +210,26 @@ function Result() {
             Retake
           </button>
 
-          <button
-            className="result-btn primary"
-            onClick={handleDownload}
-            disabled={isSaving}
-          >
-            <FiDownload />
-            {isSaving ? "Saving..." : "Download"}
-          </button>
+          {currentSlide !== "gif" && (
+            <button
+              className="result-btn primary"
+              onClick={
+                currentSlide === "photos"
+                  ? handleDownloadPhotosZip
+                  : handleDownload
+              }
+              disabled={isSaving}
+            >
+              <FiDownload />
+              {isSaving
+                ? currentSlide === "photos"
+                  ? "Creating ZIP..."
+                  : "Saving..."
+                : currentSlide === "photos"
+                  ? "Download ZIP"
+                  : "Download"}
+            </button>
+          )}
 
           <button
             className="result-btn secondary"
