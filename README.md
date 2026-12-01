@@ -1,16 +1,74 @@
-# React + Vite
+🎀 Eclaire — A Little Photobooth Corner
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+«Take a pic, make a memory. ♡»
 
-Currently, two official plugins are available:
+Eclaire is a cute and playful web-based photobooth application where you can capture little moments and turn them into lovely photo strips!
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Designed with a soft, dreamy aesthetic, Eclaire lets you choose your favorite photo layout, pick a frame, capture your moments, and save your memories in a photobooth-style result.
 
-## React Compiler
+✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Choose Your Layout — Pick your favorite photobooth layout:
+  
+  - Single Photo
+  - 3 Photos
+  - 6 Photos
+  - 3 × 2 Photo Grid
 
-## Expanding the ESLint configuration
+- Cute Photo Frames — Explore different frame designs to match your mood.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Live Photobooth — Capture your moments directly using your camera.
+
+- Preview Your Photos — Take a look at your photo strip before saving it.
+
+- Save Your Memories — Download your finished photobooth creation.
+
+🧁 Tech Stack
+
+- React.js
+- Vite
+- JavaScript
+- CSS
+- HTML5 MediaDevices API
+
+🌷 Getting Started
+
+Want to try Eclaire on your local machine?
+
+1. Clone the repository
+
+git clone <your-repository-url>
+
+2. Navigate to the project folder
+
+cd eclaire
+
+3. Install dependencies
+
+npm install
+
+4. Run the development server
+
+npm run dev
+
+Open the local URL provided by Vite in your browser and let the fun begin!
+
+Note: Camera access requires browser permission and generally works in localhost or a secure HTTPS environment.
+
+🎨 Project Preview
+
+Your little photobooth corner is waiting!
+
+(Add your Eclaire screenshots here ♡)
+
+💌 A Little Note
+
+Eclaire was created to make capturing memories feel a little more special.
+
+Because sometimes, the simplest moments deserve to be kept forever.
+
+Take a pic .ᐟ Make it a memory.
+
+---
+
+<sub>Made with ♡ and a little bit of magic.</sub>
