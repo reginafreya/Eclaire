@@ -397,3 +397,39 @@
     height: 180px;
   }
 }
+
+.layout-buttons .continue-button {
+  width: 180px;
+  min-width: 180px;
+  padding: 0 34px;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  overflow: visible;
+}
+
+.layout-buttons .continue-button:disabled {
+  background: #cbb9b8;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.layout-buttons .continue-button:disabled:hover {
+  transform: none;
+}
+
+@media (max-width: 480px) {
+  .layout-buttons {
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .layout-buttons .back-button,
+  .layout-buttons .continue-button {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    height: 48px;
+    padding: 0 10px;
+  }
+}

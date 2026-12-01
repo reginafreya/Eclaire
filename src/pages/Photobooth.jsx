@@ -174,7 +174,7 @@ function Photobooth() {
             <CaptureButton
               onCapture={handleCaptureNow}
               onCountdownChange={setCountdownValue}
-              disabled={remaining === 0}
+              disabled={remaining === 0 || !stream}
             />
           </div>
 

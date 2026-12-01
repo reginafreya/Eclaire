@@ -343,3 +343,69 @@
     justify-content: center;
   }
 }
+
+.frame-buttons .continue-button {
+  width: 180px;
+  min-width: 180px;
+  padding: 0 34px;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  overflow: visible;
+}
+
+.frame-buttons .continue-button:disabled {
+  background: #cbb9b8;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.frame-buttons .continue-button:disabled:hover {
+  transform: none;
+}
+
+@media (max-width: 560px) {
+  .frame-content {
+    max-height: 100vh;
+    max-height: 100dvh;
+    min-height: 0;
+  }
+
+  .frame-grid {
+    min-height: 0;
+    max-height: min(55vh, 460px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 2px;
+  }
+
+  .frame-card {
+    min-width: 0;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .frame-preview {
+    min-height: 150px;
+    padding: 8px;
+  }
+
+  .frame-image {
+    max-width: 125px;
+    max-height: 140px;
+  }
+
+  .frame-buttons {
+    flex-direction: column;
+  }
+
+  .frame-buttons .back-button,
+  .frame-buttons .continue-button {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 0 10px;
+  }
+}
