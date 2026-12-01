@@ -59,7 +59,7 @@ Note: Camera access requires browser permission and generally works in localhost
 
 Your little photobooth corner is waiting!
 
-(Add your Eclaire screenshots here ♡)
+(soon ♡)
 
 💌 A Little Note
 
