@@ -1,0 +1,102 @@
+.capture-button {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  height: 56px;
+  min-width: 220px;
+  padding: 0 36px;
+
+  border: none;
+  border-radius: 999px;
+
+  background: #88393f;
+  color: #fff;
+
+  font-family: "Short Stack", cursive;
+  font-size: 16px;
+
+  cursor: pointer;
+  overflow: hidden;
+
+  box-shadow: 0 14px 30px rgba(136, 57, 63, 0.28);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+
+  animation: breathe 2.8s ease-in-out infinite;
+}
+
+.capture-button:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(136, 57, 63, 0.36);
+}
+
+.capture-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.capture-button:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.capture-button.counting {
+  background: #6e2c31;
+  animation: none;
+}
+
+.capture-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+}
+
+.capture-label {
+  white-space: nowrap;
+}
+
+/* Shine sweep, same language as .start-button */
+.capture-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.22);
+  transform: skewX(-25deg);
+  transition: left 0.7s ease;
+}
+
+.capture-button:hover:not(:disabled)::before {
+  left: 150%;
+}
+
+@keyframes breathe {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.025);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .capture-button {
+    min-width: 0;
+    width: 100%;
+    max-width: 280px;
+    font-size: 15px;
+    padding: 0 28px;
+  }
+}

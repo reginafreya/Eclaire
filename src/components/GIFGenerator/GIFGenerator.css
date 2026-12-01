@@ -1,0 +1,125 @@
+.gif-generator {
+  width: 100%;
+  padding: 20px 0;
+}
+
+.gif-preview-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px 20px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #f8f5ef 0%, #f0ede8 100%);
+  border: 2px dashed #eadfd6;
+}
+
+.gif-icon {
+  font-size: 3rem;
+  animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.gif-message {
+  color: #7d7672;
+  font-size: 1rem;
+  text-align: center;
+  margin: 0;
+}
+
+.gif-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.gif-preview {
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  border: 2px solid #eadfd6;
+}
+
+.gif-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.gif-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.gif-btn.primary {
+  background: #88393f;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(136, 57, 63, 0.2);
+}
+
+.gif-btn.primary:hover:not(:disabled) {
+  background: #a64a52;
+  box-shadow: 0 6px 16px rgba(136, 57, 63, 0.3);
+  transform: translateY(-2px);
+}
+
+.gif-btn.secondary {
+  background: #fff;
+  color: #88393f;
+  border: 2px solid #eadfd6;
+}
+
+.gif-btn.secondary:hover:not(:disabled) {
+  border-color: #88393f;
+  transform: translateY(-2px);
+}
+
+.gif-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .gif-preview-placeholder {
+    padding: 30px 15px;
+  }
+
+  .gif-icon {
+    font-size: 2.5rem;
+  }
+
+  .gif-message {
+    font-size: 0.9rem;
+  }
+
+  .gif-actions {
+    gap: 10px;
+  }
+
+  .gif-btn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+}

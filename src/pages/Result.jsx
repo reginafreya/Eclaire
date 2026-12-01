@@ -1,0 +1,181 @@
+import { useRef, useState, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { FiDownload, FiRefreshCw, FiHome } from "react-icons/fi";
+
+import logo from "../assets/logo/logo.svg";
+import Preview from "../components/Preview/Preview";
+import GIFGenerator from "../components/GIFGenerator/GIFGenerator";
+import { frames } from "../data/frames";
+import { renderPreviewToImage } from "../utils/canvas";
+import { downloadDataUrl, buildPhotoFilename } from "../utils/download";
+
+import "./Result.css";
+
+function Result() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const layout = location.state?.layout;
+  const frameId = location.state?.frame;
+  const photos = location.state?.photos ?? [];
+
+  useEffect(() => {
+    if (!layout || !frameId || photos.length === 0) {
+      navigate("/layout", { replace: true });
+    }
+  }, [layout, frameId, photos.length, navigate]);
+
+  const previewRef = useRef(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState("strip");
+
+  if (!layout || !frameId || photos.length === 0) return null;
+
+  const frame = (frames[layout] || []).find((f) => f.id === frameId);
+
+  if (!frame) return null;
+
+  const handleDownload = async () => {
+    setIsSaving(true);
+    try {
+      const dataUrl = await renderPreviewToImage(previewRef.current);
+      downloadDataUrl(dataUrl, buildPhotoFilename("eclaire"));
+    } catch (err) {
+      console.error("Failed to export photo strip:", err);
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleRetake = () => {
+    navigate("/photobooth", { state: { layout, frame: frameId } });
+  };
+
+  const handleStartOver = () => {
+    navigate("/");
+  };
+
+  const handleDownloadPhoto = async (index) => {
+    setIsSaving(true);
+    try {
+      const photo = photos[index];
+      downloadDataUrl(photo, buildPhotoFilename(`photo-${index + 1}`));
+    } catch (err) {
+      console.error("Failed to download photo:", err);
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  return (
+    <main className="result">
+      <div className="result-overlay" />
+
+      <section className="result-content">
+        <img
+          src={logo}
+          alt="Eclaire"
+          className="result-logo"
+          draggable="false"
+        />
+
+        <h1 className="result-title">{"Your memory is ready .\u141f"}</h1>
+
+        <p className="result-subtitle">
+          {"Save it, share it, or take it again \u2014 it's yours to keep."}
+        </p>
+
+        {/* Slide Navigation Tabs */}
+        <div className="result-slide-tabs">
+          <button
+            className={`result-tab ${currentSlide === "photos" ? "active" : ""}`}
+            onClick={() => setCurrentSlide("photos")}
+          >
+            Original Photos
+          </button>
+          <button
+            className={`result-tab ${currentSlide === "strip" ? "active" : ""}`}
+            onClick={() => setCurrentSlide("strip")}
+          >
+            Photo Strip
+          </button>
+          <button
+            className={`result-tab ${currentSlide === "gif" ? "active" : ""}`}
+            onClick={() => setCurrentSlide("gif")}
+          >
+            Animated GIF
+          </button>
+        </div>
+
+        {/* Slide: Original Photos */}
+        {currentSlide === "photos" && (
+          <div className="result-slide-content">
+            <div className="result-original-photos">
+              {photos.map((photo, index) => (
+                <div key={index} className="result-photo-item">
+                  <img src={photo} alt={`Original photo ${index + 1}`} />
+                  <button
+                    className="result-btn-small"
+                    onClick={() => handleDownloadPhoto(index)}
+                    disabled={isSaving}
+                  >
+                    <FiDownload size={16} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Slide: Photo Strip */}
+        {currentSlide === "strip" && (
+          <div className="result-slide-content">
+            <div className="result-preview-wrap" ref={previewRef}>
+              <Preview frame={frame} photos={photos} />
+            </div>
+          </div>
+        )}
+
+        {/* Slide: Animated GIF */}
+        {currentSlide === "gif" && (
+          <div className="result-slide-content">
+            <GIFGenerator photos={photos} />
+          </div>
+        )}
+
+        <div className="result-buttons">
+          <button
+            className="result-btn secondary"
+            onClick={handleRetake}
+            disabled={isSaving}
+          >
+            <FiRefreshCw />
+            Retake
+          </button>
+
+          <button
+            className="result-btn primary"
+            onClick={handleDownload}
+            disabled={isSaving}
+          >
+            <FiDownload />
+            {isSaving ? "Saving..." : "Download"}
+          </button>
+
+          <button
+            className="result-btn secondary"
+            onClick={handleStartOver}
+            disabled={isSaving}
+          >
+            <FiHome />
+            Start Over
+          </button>
+        </div>
+      </section>
+
+      <footer className="footer">@Weforu 2026</footer>
+    </main>
+  );
+}
+
+export default Result;
