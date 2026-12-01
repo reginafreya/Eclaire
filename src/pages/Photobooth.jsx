@@ -6,8 +6,10 @@ import logo from "../assets/logo/logo.svg";
 import Camera from "../components/Camera/Camera";
 import CaptureButton from "../components/CaptureButton/CaptureButton";
 import FilterBar from "../components/Filterbar/FilterBar";
+import Preview from "../components/Preview/Preview";
 
 import { layouts } from "../data/layouts";
+import { frames } from "../data/frames";
 import { defaultFilter } from "../data/filters";
 import { getFilterCss } from "../utils/filters";
 import { capturePhoto } from "../utils/capture";
@@ -22,10 +24,15 @@ function Photobooth() {
   // need them to know how many shots to take and to forward along
   // to the Result page. No layout picker is shown on this page.
   const layout = location.state?.layout;
-  const frame = location.state?.frame;
+  const frameId = location.state?.frame;
+  const frame = (frames[layout] || []).find((item) => item.id === frameId);
 
   useEffect(() => {
-    if (!layout || !frame) navigate("/layout", { replace: true });
+    if (!layout) {
+      navigate("/layout", { replace: true });
+    } else if (!frame) {
+      navigate("/frame", { replace: true, state: { layout } });
+    }
   }, [layout, frame, navigate]);
 
   const shotsNeeded = layouts.find((l) => l.id === layout)?.shots ?? 1;
@@ -143,25 +150,25 @@ function Photobooth() {
                 <div className="photobooth-countdown">{countdownValue}</div>
               )}
 
-              {flash && <div className="photobooth-flash" />}
+              <div className="frame-guide-card">
+                <p className="frame-guide-title">
+                  <span>Frame guide</span>
+                  <strong>
+                    {nextPhotoIndex < 0
+                      ? "Complete"
+                      : `Photo ${nextPhotoNumber}/${shotsNeeded}`}
+                  </strong>
+                </p>
+                <Preview
+                  frame={frame}
+                  photos={photos}
+                  liveStream={stream}
+                  liveSlotIndex={nextPhotoIndex}
+                  filterCss={filterCss}
+                />
+              </div>
 
-              {photoCount > 0 && (
-                <div className="photobooth-history">
-                  {photos
-                    .filter(Boolean)
-                    .slice(-2)
-                    .reverse()
-                    .map((photo, i) => (
-                      <img
-                        key={photos.length - i}
-                        src={photo}
-                        alt="Recent capture"
-                        className="photobooth-history-photo"
-                        style={{ zIndex: 2 - i }}
-                      />
-                    ))}
-                </div>
-              )}
+              {flash && <div className="photobooth-flash" />}
             </div>
 
             <CaptureButton
@@ -198,7 +205,7 @@ function Photobooth() {
               navigate("/result", {
                 state: {
                   layout,
-                  frame,
+                  frame: frameId,
                   photos: photos.filter(Boolean),
                 },
               })

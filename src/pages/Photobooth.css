@@ -140,6 +140,50 @@
   box-shadow: none;
 }
 
+.frame-guide-card {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-height: calc(100% - 20px);
+  padding: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(136, 57, 63, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 253, 250, 0.94);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+
+.frame-guide-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  color: #88393f;
+  font-size: 0.62rem;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.frame-guide-title strong {
+  color: #7d7672;
+  font-weight: 600;
+}
+
+.frame-guide-card .preview {
+  width: 112px;
+}
+
+.frame-guide-card .preview-layout-3 {
+  width: 76px;
+}
+
 /* Countdown overlay */
 
 .photobooth-countdown {
@@ -172,38 +216,6 @@
   background: #fff;
   border-radius: 28px;
   animation: flashFade 0.22s ease forwards;
-}
-
-/* History thumbnails (stacked, peeking bottom-left) */
-
-.photobooth-history {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  z-index: 5;
-
-  width: 84px;
-  height: 84px;
-}
-
-.photobooth-history-photo {
-  position: absolute;
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-
-  border-radius: 14px;
-  border: 3px solid #fff;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
-
-  transform: rotate(-6deg) translate(-6px, 4px);
-  transition: transform 0.3s ease;
-}
-
-.photobooth-history-photo:first-child {
-  transform: rotate(4deg) translate(4px, -2px);
 }
 
 /* Navigation row */

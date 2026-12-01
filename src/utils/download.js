@@ -18,7 +18,7 @@ export function downloadDataUrl(dataUrl, filename = "eclaire-photobooth.png") {
  * Builds a friendly, collision-resistant filename like:
  * eclaire-2026-06-27-1530.png
  */
-export function buildPhotoFilename(prefix = "eclaire") {
+export function buildPhotoFilename(prefix = "eclaire", extension = "png") {
   const now = new Date();
   const pad = (n) => String(n).padStart(2, "0");
 
@@ -26,5 +26,6 @@ export function buildPhotoFilename(prefix = "eclaire") {
     now.getDate(),
   )}-${pad(now.getHours())}${pad(now.getMinutes())}`;
 
-  return `${prefix}-${stamp}.png`;
+  const normalizedExtension = extension.replace(/^\./, "");
+  return `${prefix}-${stamp}.${normalizedExtension}`;
 }
