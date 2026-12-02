@@ -24,7 +24,19 @@ const slots6 = [
   { top: 226, left: 333, width: 119, height: 83 },
 ];
 
+const numberedThreePhotoFrameIds = Object.keys(
+  import.meta.glob("../assets/frames/*.png"),
+)
+  .map((path) => path.split("/").pop().replace(/\.png$/i, ""))
+  .filter((id) => /^\d+$/.test(id));
+
 export const frameDimensions = {
+  ...Object.fromEntries(
+    numberedThreePhotoFrameIds.map((id) => [
+      id,
+      { width: 600, height: 1800 },
+    ]),
+  ),
   "1-template": { width: 666, height: 375 },
   "3-glossy-memory": { width: 600, height: 1800 },
   "3-jeong-jaehyun": { width: 600, height: 1800 },
@@ -37,6 +49,7 @@ export const frameDimensions = {
 };
 
 export const frameSlots = {
+  ...Object.fromEntries(numberedThreePhotoFrameIds.map((id) => [id, slots3])),
   "1-template": slots1,
   "3-glossy-memory": slots3,
   "3-jeong-jaehyun": slots3,

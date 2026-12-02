@@ -26,7 +26,9 @@ function Preview({
 
   return (
     <div
-      className={`preview preview-layout-${frame.id.split("-")[0]}`}
+      className={`preview preview-layout-${
+        frame.layout || frame.id.split("-")[0]
+      }`}
       style={{ aspectRatio: `${dimensions.width} / ${dimensions.height}` }}
     >
       {slots.map((slot, index) => (
